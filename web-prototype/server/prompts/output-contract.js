@@ -1,8 +1,11 @@
 export function buildOutputContractPrompt() {
   return [
-    '返回 JSON only，不要使用 markdown code fences。',
+    '输出目标：最终回复必须是一个合法 JSON 对象，供服务端直接解析并渲染。',
+    '格式要求：不要输出 markdown code fences、不要输出额外说明、不要在 JSON 前后添加自然语言。',
     'JSON schema:',
     '{"title":"string","overview":"string","explanation":"string","summary":"string","diagram":{"type":"flow|timeline|hierarchy|relation|comparison","composition?":"string","title":"string","caption":"string","summary?":{"coreNodes":"string[]","optionalNodes":"string[]","hiddenDetails":"string[]","styleHint":"string"}}}',
+    '字段要求：overview / explanation / summary 必须都是非空字符串；diagram 必须符合对应 type 的结构。',
+    '如果无法完美回答，也要按照同一 schema 返回一个最小可解析结果，而不是放弃 JSON 结构。',
     'diagram payload rules:',
     'flow -> nodes[{id,label,accent?,importance?,group?}], edges[{from,to,label?,weight?}], composition=linear|branching|converging',
     'timeline -> events[{marker,title,detail}], composition=staged',

@@ -158,8 +158,9 @@ test('composePromptBundle includes teaching contract and orchestration-specific 
 
   assert.match(prompt.developer, /教学编排型学习 Agent/);
   assert.match(prompt.developer, /flow/);
-  assert.match(prompt.developer, /总体描述/);
-  assert.match(prompt.developer, /composition/);
+  assert.match(prompt.developer, /成功标准/);
+  assert.match(prompt.developer, /最终回复必须是一个合法 JSON 对象/);
+  assert.match(prompt.developer, /机制型问题/);
   assert.match(prompt.user, /为什么板块运动会引发地震/);
 });
 
@@ -312,6 +313,7 @@ test('composePromptBundle includes diagram discipline and anti-single-row guidan
   assert.match(prompt.developer, /最多保留 6 个核心节点/);
   assert.match(prompt.developer, /允许使用加粗/);
   assert.match(prompt.developer, /coreNodes/);
+  assert.match(prompt.developer, /optionalNodes/);
 });
 
 test('buildTeachingContractPrompt renders diagram discipline details', () => {
@@ -332,6 +334,28 @@ test('buildTeachingContractPrompt renders diagram discipline details', () => {
   assert.match(prompt, /diagram discipline/);
   assert.match(prompt, /network-first/);
   assert.match(prompt, /7/);
+  assert.match(prompt, /成功标准/);
+  assert.match(prompt, /哪些因素彼此作用/);
+});
+
+test('buildTeachingContractPrompt activates comparison tasks with target outcome', () => {
+  const prompt = buildTeachingContractPrompt({
+    taskType: 'comparison',
+    learnerMode: 'mixed',
+    responseShape: 'full',
+    sections: ['overview', 'diagram', 'explanation', 'summary'],
+    diagramType: 'comparison',
+    composition: 'parallel',
+    diagramDiscipline: {
+      maxCoreNodes: 4,
+      layoutRule: 'shared-dimensions-side-by-side',
+      emphasisRule: 'allow-strong-and-color-emphasis',
+    },
+  });
+
+  assert.match(prompt, /比较型问题/);
+  assert.match(prompt, /最关键的那一条分界线/);
+  assert.match(prompt, /共同维度/);
 });
 
 test('parseProviderPayload repairs malformed JSON text', () => {
