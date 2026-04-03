@@ -1,0 +1,13 @@
+{
+  "name": "learning-agent-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "elkjs": "^0.11.1",
+    "jsonrepair": "^3.13.3"
+  }
+}

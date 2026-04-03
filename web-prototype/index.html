@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学习 Agent 雏形</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="brand-block__eyebrow">Learning Agent Prototype</p>
+          <h1>会讲解、会出图的学习网页</h1>
+          <p>这一版先验证教学编排能力：总体描述、图解、结合图解释、内容总结。</p>
+        </div>
+
+        <section class="sidebar-card">
+          <div class="sidebar-card__header">
+            <h2>当前模式</h2>
+            <span class="status-dot"></span>
+          </div>
+          <p class="sidebar-card__body">对话为主，默认鼓励图解表达。当前支持本地 Mock 和 OpenAI-compatible 远程模式。</p>
+        </section>
+
+        <section class="sidebar-card sidebar-card--fill">
+          <div class="sidebar-card__header">
+            <h2>会话</h2>
+            <button id="newConversationButton" class="ghost-button" type="button">新建</button>
+          </div>
+          <div id="conversationList" class="conversation-list"></div>
+        </section>
+
+        <section class="sidebar-card">
+          <div class="sidebar-card__header">
+            <h2>模型设置</h2>
+            <span class="sidebar-card__hint">仅保存在浏览器本地</span>
+          </div>
+          <form id="settingsForm" class="settings-form">
+            <label class="settings-field">
+              <span>运行模式</span>
+              <select name="mode">
+                <option value="mock">Mock</option>
+                <option value="remote">远程模型</option>
+              </select>
+            </label>
+
+            <label class="settings-field">
+              <span>提供商标签</span>
+              <input name="providerLabel" type="text" placeholder="OpenAI-compatible" />
+            </label>
+
+            <label class="settings-field">
+              <span>Base URL</span>
+              <input name="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+            </label>
+
+            <label class="settings-field">
+              <span>模型名</span>
+              <input name="model" type="text" placeholder="gpt-4.1-mini" />
+            </label>
+
+            <label class="settings-field">
+              <span>API Key</span>
+              <input name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+            </label>
+
+            <button class="primary-button primary-button--compact" type="submit">保存设置</button>
+          </form>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="workspace-header">
+          <div>
+            <p class="workspace-header__eyebrow">Conversation-first Teaching Flow</p>
+            <h2 id="conversationTitle">新会话</h2>
+          </div>
+          <div class="workspace-header__meta">
+            <span id="modeBadge" class="meta-pill">Mock</span>
+            <span class="meta-pill meta-pill--muted">总体描述 → 图解 → 解释 → 总结</span>
+          </div>
+        </header>
+
+        <section id="chatMessages" class="chat-messages"></section>
+
+        <section class="composer">
+          <div class="composer__quick-actions">
+            <button class="quick-chip" data-prompt="为什么板块运动会引发地震？" type="button">地震机制</button>
+            <button class="quick-chip" data-prompt="法国大革命是怎么一步步发展的？" type="button">历史时间线</button>
+            <button class="quick-chip" data-prompt="细胞呼吸和光合作用有什么区别？" type="button">概念对比</button>
+          </div>
+
+          <form id="composerForm" class="composer__form">
+            <label class="sr-only" for="questionInput">输入你的问题</label>
+            <textarea id="questionInput" rows="3" placeholder="输入一个你想理解得更清楚的问题。比如：为什么板块运动会引发地震？"></textarea>
+            <div class="composer__actions">
+              <p id="statusLine" class="status-line">当前使用本地 Mock。适合先验证交互和图解形态。</p>
+              <button id="sendButton" class="primary-button" type="submit">发送问题</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

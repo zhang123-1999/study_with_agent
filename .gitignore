@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+.superpowers/
+
+web-prototype/node_modules/
+web-prototype/.local-data/
+web-prototype/.playwright-cli/
+
+*.log
